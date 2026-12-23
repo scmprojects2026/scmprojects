@@ -82,7 +82,12 @@ def main() -> None:
         body = match.group(2)
         image_match = IMAGE_RE.search(body)
         if not image_match:
-            raise RuntimeError(f"O cartão {index + 1} não contém uma imagem WebP incorporada.")
+            # After the first successful pass, the card already points to its
+            # generated asset. Leave it untouched on later site deployments.
+            expected_asset = f'/assets/catalog/piece-{index + 1:02d}.webp'
+            if f'src="{expected_asset}"' in body:
+                continue
+            raise RuntimeError(f"O cartão {index + 1} não contém uma imagem incorporada nem o respetivo recurso gerado.")
 
         source_bytes = base64.b64decode(image_match.group(1), validate=True)
         with Image.open(io.BytesIO(source_bytes)) as source:
