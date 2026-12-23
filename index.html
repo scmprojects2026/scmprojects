@@ -14,6 +14,19 @@ header{position:sticky;top:0;z-index:10;background:#ffffffed;border-bottom:1px s
 section{padding:72px 0}.section-head{max-width:760px;margin-bottom:28px}.section-head .eyebrow{color:var(--blue)}h2{font-size:clamp(29px,4vw,42px);line-height:1.12;letter-spacing:-.035em;color:var(--navy);margin:8px 0 12px}.section-head p{color:var(--muted);margin:0}.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service{border:1px solid var(--line);border-radius:10px;padding:24px;background:white;box-shadow:0 6px 20px #0b31500a}.service .num{font-size:12px;font-weight:850;letter-spacing:.12em;color:var(--blue)}.service h3{margin:8px 0;color:var(--navy)}.service p{margin:0;color:var(--muted);font-size:14px}
 .catalog-section{background:var(--pale)}.catalog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.product{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 7px 22px #12375b0c}.product img{width:100%;height:190px;object-fit:contain;background:#f8fafc;padding:12px;display:block}.product-body{padding:17px 18px 19px}.product h3{font-size:17px;margin:0 0 6px;color:var(--navy)}.product p{font-size:13px;color:var(--muted);margin:0}.product .ref{display:inline-block;margin-top:10px;color:var(--blue);font-size:11px;font-weight:850;letter-spacing:.06em}.catalog-note{margin-top:22px;padding:17px 20px;border-left:4px solid var(--blue);background:#fff;border-radius:5px;color:#42556c;font-size:13px}
 .notice{background:var(--redbg);border:1px solid #f1c4c0;border-radius:12px;padding:26px}.notice h2{color:var(--red);font-size:26px;margin-top:0}.notice p,.notice li{color:#603b3b;font-size:14px}.notice ul{padding-left:20px;margin-bottom:0}.notice strong{color:#8f1d1d}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.step{border-top:3px solid var(--blue);padding-top:13px}.step b{color:var(--navy)}.step p{font-size:13px;color:var(--muted);margin:6px 0}.cta{background:linear-gradient(120deg,#071b33,#0b4d8c);color:white;border-radius:12px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:25px}.cta h2{color:white;margin:5px 0}.cta p{color:#d1e1f1;margin:0}.cta .eyebrow{color:#7ac8ff}footer{background:#06172b;color:#d1deeb;padding:34px 0 25px}.footer-top{display:flex;align-items:center;gap:15px}.footer-top img{width:66px;height:66px;object-fit:contain;background:white;border-radius:50%}.footer-top strong{display:block}.footer-top span{font-size:12px;color:#a8bfd5}.legal{font-size:11px;color:#9eb2c7;margin-top:18px;max-width:900px}
+
+.catalog-grid-v2{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.catalog-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 7px 22px #12375b0c}
+.catalog-card .catalog-visual{height:170px;display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;background:linear-gradient(180deg,#fbfdff 0%,#edf5fc 100%);border-bottom:1px solid var(--line)}
+.catalog-card .catalog-visual img{display:block;width:100%;height:100%;max-height:142px;object-fit:contain}
+.catalog-card .catalog-visual.duo img{width:calc(50% - 5px);height:132px}
+.catalog-card .catalog-visual svg{display:block;width:104px;height:104px;max-width:100%;fill:none;stroke:#0876cf;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.catalog-card .catalog-body{display:flex;flex:1;flex-direction:column;gap:8px;padding:18px}
+.catalog-card h3{margin:0;color:var(--navy);font-size:17px;line-height:1.3}
+.catalog-card p{margin:0;color:var(--muted);font-size:13px}
+.catalog-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:7px}
+.catalog-tags span{display:inline-flex;padding:4px 9px;border-radius:20px;background:var(--pale);color:var(--blue);font-size:11px;font-weight:750}
+.catalog-intro-note{margin-top:22px;padding:17px 20px;border-left:4px solid var(--blue2);background:#fff;border-radius:6px;color:#42556c;font-size:13px}
 @media(max-width:850px){.navlinks{gap:12px;font-size:12px}.hero-grid{grid-template-columns:1fr 0.8fr;gap:15px}.quick-grid{grid-template-columns:repeat(2,1fr)}.quick-item:nth-child(2){border-right:0}.quick-item{padding:12px}.catalog-grid{grid-template-columns:repeat(2,1fr)}.cost-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.wrap{width:calc(100% - 30px)}nav{min-height:75px}.brand img{width:58px;height:58px}.brand strong{font-size:15px}.brand small{font-size:8px}.navlinks{display:none}.hero-grid{grid-template-columns:1fr;padding-top:55px;padding-bottom:28px}.hero h1{font-size:44px}.printer{max-height:260px}.quick-grid{grid-template-columns:1fr 1fr}.services,.catalog-grid,.two-col{grid-template-columns:1fr}.cost-grid{grid-template-columns:1fr!important}.product img{height:210px}section{padding:55px 0}.steps{grid-template-columns:1fr 1fr}.cta{display:block;padding:25px}.cta .btn{margin-top:18px}.footer-top img{width:56px;height:56px}}
 </style>
@@ -46,26 +59,119 @@ section{padding:72px 0}.section-head{max-width:760px;margin-bottom:28px}.section
     <p style="font-size:12px;color:#607187;margin:14px 0 0">Cada orçamento é preparado individualmente, tendo em conta as características do pedido e os recursos necessários para o executar. O valor final pode variar consoante as especificações, a quantidade, o material, as alterações ao ficheiro e os requisitos de acabamento.</p>
   </div>
 </section>
-<section class="catalog-section" id="catalogo"><div class="wrap"><div class="section-head"><div class="eyebrow">Catálogo inicial</div><h2>Peças que posso desenvolver.</h2><p>Apresento algumas das peças que posso analisar e fabricar por encomenda. Cada pedido é avaliado individualmente antes de aceitar o trabalho. As imagens são ilustrativas; o produto final depende do desenho, dimensões, material, utilização e validação técnica.</p></div>
-<div class="catalog-grid">
-<article class="product"><img src="/assets/catalog/piece-01.webp" alt="Porta-chaves personalizado"><div class="product-body"><h3>Porta-chaves personalizados</h3><p>Personalizo porta-chaves com nomes, símbolos, formas ou elementos gráficos, em diferentes formatos e cores.</p><span class="ref">SCM-P001 · EXEMPLO</span></div></article>
-<article class="product"><img src="/assets/catalog/piece-02.webp" alt="Suporte de telemóvel"><div class="product-body"><h3>Suportes para telemóvel</h3><p>Desenvolvo suportes de secretária e apoios com dimensões adaptadas ao teu equipamento.</p><span class="ref">SCM-P002 · EXEMPLO</span></div></article>
-<article class="product"><img src="/assets/catalog/piece-03.webp" alt="Organizador de secretária"><div class="product-body"><h3>Organizadores de secretária</h3><p>Produzo divisórias, caixas, suportes para canetas e soluções de arrumação adaptadas ao espaço disponível.</p><span class="ref">SCM-P003 · EXEMPLO</span></div></article>
-<article class="product"><img src="/assets/catalog/piece-04.webp" alt="Suporte de ferramentas"><div class="product-body"><h3>Suportes para ferramentas</h3><p>Posso fabricar suportes de parede, encaixes e organizadores para ferramentas de oficina e bancada.</p><span class="ref">SCM-P004 · EXEMPLO</span></div></article>
-<article class="product"><img src="/assets/catalog/piece-05.webp" alt="Suporte para componentes"><div class="product-body"><h3>Suportes e componentes técnicos</h3><p>Desenvolvo fixações, espaçadores, adaptadores, ganchos e pequenas peças funcionais à medida.</p><span class="ref">SCM-P007 · EXEMPLO</span></div></article>
-<article class="product"><img src="/assets/catalog/piece-06.webp" alt="Organizador de cabos e acessórios"><div class="product-body"><h3>Organização de cabos e acessórios</h3><p>Posso produzir guias, passadores, caixas e acessórios para organizar cabos, mediante análise da aplicação prevista.</p><span class="ref">SCM-P007 · EXEMPLO</span></div></article>
-<article class="product"><img src="/assets/catalog/piece-07.webp" alt="Porta-canetas"><div class="product-body"><h3>Artigos de escritório</h3><p>Fabrico porta-canetas, suportes para documentos, bases e organizadores personalizados.</p><span class="ref">SCM-P003 · EXEMPLO</span></div></article>
-<article class="product"><img src="/assets/catalog/piece-08.webp" alt="Pente de plástico"><div class="product-body"><h3>Artigos utilitários personalizados</h3><p>Analiso e produzo peças de uso corrente, avaliando caso a caso a função, a resistência e o contacto com o utilizador.</p><span class="ref">SCM-P007 · SOB ANÁLISE</span></div></article>
-<article class="product"><img src="/assets/catalog/piece-09.webp" alt="Objeto decorativo impresso em 3D"><div class="product-body"><h3>Objetos decorativos</h3><p>Crio peças decorativas, suportes de exposição e elementos personalizados para diferentes espaços.</p><span class="ref">SCM-P005 · EXEMPLO</span></div></article>
-<article class="product"><img src="/assets/catalog/piece-10.webp" alt="Grelha de ventilação automóvel"><div class="product-body"><h3>Peças e grelhas automóveis</h3><p>Posso desenvolver peças de substituição ou personalizadas, mas só aceito estes trabalhos depois de analisar a função, a fixação, a temperatura, o fluxo de ar e a compatibilidade.</p><span class="ref">SCM-P006 · SOB ANÁLISE TÉCNICA</span></div></article>
-<article class="product"><img src="/assets/catalog/piece-11.webp" alt="Gancho e suporte de fixação"><div class="product-body"><h3>Ganchos e fixações</h3><p>Produzo peças de montagem e apoio. Avalio a capacidade de carga de cada solução em função da geometria e do material.</p><span class="ref">SCM-P007 · EXEMPLO</span></div></article>
-<article class="product"><img src="/assets/catalog/piece-12.webp" alt="Suporte de documentos"><div class="product-body"><h3>Suportes para documentos e dispositivos</h3><p>Desenvolvo bases, suportes de exposição e acessórios para utilização em secretária ou bancada.</p><span class="ref">SCM-P007 · EXEMPLO</span></div></article>
+<section class="catalog-section" id="catalogo">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Gama de produtos</div>
+      <h2>Catálogo SCM PROJECTS.</h2>
+      <p>Soluções funcionais, decorativas e personalizadas, desenvolvidas através de modelação CAD e fabrico por impressão 3D FDM. Seleciona uma categoria para conhecer alguns exemplos de peças que podemos analisar e produzir por encomenda.</p>
+    </div>
 
-<article class="product"><img src="/assets/catalog/addition-13.webp" alt="Suporte de parede para papel higiénico"><div class="product-body"><h3>Suportes para papel higiénico</h3><p>Suportes de parede para rolo de papel higiénico, com desenho funcional e dimensões adaptáveis ao local de instalação.</p><span class="ref">SCM-P008 · EXEMPLO</span></div></article>
-<article class="product"><img src="/assets/catalog/addition-14.webp" alt="Porta-chaves que funciona como suporte para telemóvel"><div class="product-body"><h3>Porta-chaves com suporte para telemóvel</h3><p>Porta-chaves compacto que se transforma num apoio para manter o telemóvel inclinado sobre uma superfície.</p><span class="ref">SCM-P009 · EXEMPLO</span></div></article>
-<article class="product"><img src="/assets/catalog/addition-15.webp" alt="Abre-caricas para garrafas de cerveja"><div class="product-body"><h3>Abre-caricas para garrafas</h3><p>Abridor manual de caricas metálicas de garrafas, com formato compacto e possibilidade de personalização.</p><span class="ref">SCM-P010 · EXEMPLO</span></div></article>
-<article class="product"><img src="/assets/catalog/addition-16.webp" alt="Vaso decorativo impresso em 3D"><div class="product-body"><h3>Vasos decorativos</h3><p>Vasos para plantas pequenas e decoração interior. A utilização com água exige uma solução estanque e validação específica.</p><span class="ref">SCM-P011 · EXEMPLO</span></div></article>
-</div><div class="catalog-note"><strong>Também posso desenvolver uma peça a partir do teu desenho:</strong> envia-me um esboço, uma fotografia, as medidas ou um ficheiro 3D. Analiso cada pedido antes de confirmar se o posso produzir. A presença de um artigo neste catálogo não significa disponibilidade imediata nem aprovação automática para qualquer utilização.</div></div></section>
+    <div class="catalog-grid catalog-grid-v2">
+      <article class="catalog-card">
+        <div class="catalog-visual" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><path d="M25 92V35h70v57M25 48h70M42 35V20h36v15M42 92V70h36v22M18 92h84M48 58h24"/></svg>
+        </div>
+        <div class="catalog-body">
+          <h3>Suportes e fixações</h3>
+          <p>Peças para montagem, apoio e organização, desenhadas de acordo com a geometria, o local de instalação e a utilização prevista.</p>
+          <div class="catalog-tags"><span>Suportes de parede</span><span>Suportes de tubo</span><span>Ganchos e clips</span></div>
+        </div>
+      </article>
+
+      <article class="catalog-card">
+        <div class="catalog-visual" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><rect x="14" y="24" width="92" height="72" rx="8"/><path d="M14 48h92M44 24v72M76 24v72M14 72h92M44 48v24M76 48v24"/></svg>
+        </div>
+        <div class="catalog-body">
+          <h3>Organização e arrumação</h3>
+          <p>Soluções modulares para secretária, oficina e espaços domésticos, com dimensões e divisórias adaptadas ao que precisas de guardar.</p>
+          <div class="catalog-tags"><span>Divisores de gaveta</span><span>Caixas modulares</span><span>Organizadores de cabos</span></div>
+        </div>
+      </article>
+
+      <article class="catalog-card">
+        <div class="catalog-visual" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><path d="M60 12v13M60 95v13M12 60h13M95 60h13M26 26l9 9M85 85l9 9M94 26l-9 9M35 85l-9 9"/><circle cx="60" cy="60" r="31"/><circle cx="60" cy="60" r="12"/><path d="M60 29l8 9-8 9-8-9zM91 60l-9 8-9-8 9-8zM60 91l-8-9 8-9 8 9zM29 60l9-8 9 8-9 8z"/></svg>
+        </div>
+        <div class="catalog-body">
+          <h3>Peças de reposição</h3>
+          <p>Pequenos componentes e substituições personalizadas. Cada peça é analisada quanto a medidas, material, temperatura e esforço a que ficará sujeita.</p>
+          <div class="catalog-tags"><span>Botões e manípulos</span><span>Buchas</span><span>Adaptadores</span></div>
+        </div>
+      </article>
+
+      <article class="catalog-card">
+        <div class="catalog-visual duo">
+          <img src="/assets/catalog/addition-13.webp" alt="Suporte azul-claro de parede para rolo de papel higiénico" loading="lazy" decoding="async">
+          <img src="/assets/catalog/addition-15.webp" alt="Abre-caricas azul-claro para garrafas" loading="lazy" decoding="async">
+        </div>
+        <div class="catalog-body">
+          <h3>Casa e dia a dia</h3>
+          <p>Acessórios práticos para utilização doméstica, concebidos para simplificar pequenas tarefas e aproveitar melhor os espaços.</p>
+          <div class="catalog-tags"><span>Suportes para papel higiénico</span><span>Abre-caricas</span><span>Saboneteiras</span></div>
+        </div>
+      </article>
+
+      <article class="catalog-card">
+        <div class="catalog-visual">
+          <img src="/assets/catalog/addition-14.webp" alt="Porta-chaves azul-claro que funciona como suporte para telemóvel" loading="lazy" decoding="async">
+        </div>
+        <div class="catalog-body">
+          <h3>Gaming e tecnologia</h3>
+          <p>Acessórios para dispositivos e zonas de entretenimento, com atenção à estabilidade, às dimensões e à arrumação dos equipamentos.</p>
+          <div class="catalog-tags"><span>Suportes para telemóvel</span><span>Suportes para comandos</span><span>Gestão de cabos</span></div>
+        </div>
+      </article>
+
+      <article class="catalog-card">
+        <div class="catalog-visual">
+          <img src="/assets/catalog/addition-16.webp" alt="Vaso decorativo azul-claro impresso em 3D" loading="lazy" decoding="async">
+        </div>
+        <div class="catalog-body">
+          <h3>Jardim e exterior</h3>
+          <p>Peças para plantas e espaços exteriores. A escolha do material e da geometria considera a exposição solar, a humidade e a utilização prevista.</p>
+          <div class="catalog-tags"><span>Vasos</span><span>Identificadores de plantas</span><span>Suportes de mangueira</span></div>
+        </div>
+      </article>
+
+      <article class="catalog-card">
+        <div class="catalog-visual" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><path d="M32 100h56M38 100V53c0-18 10-31 22-31s22 13 22 31v47M38 53c0 12 10 20 22 20s22-8 22-20M49 32l11 12 11-12M47 84h26"/></svg>
+        </div>
+        <div class="catalog-body">
+          <h3>Decoração e design</h3>
+          <p>Objetos decorativos e elementos de design com diferentes volumes, padrões e acabamentos, desenvolvidos para cada espaço.</p>
+          <div class="catalog-tags"><span>Vasos decorativos</span><span>Figuras</span><span>Peças de exposição</span></div>
+        </div>
+      </article>
+
+      <article class="catalog-card">
+        <div class="catalog-visual" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><path d="M37 18h38a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10H37a10 10 0 0 1-10-10V28a10 10 0 0 1 10-10z"/><path d="M56 50v18M56 68l-13 13M56 68l13 13"/><circle cx="56" cy="34" r="5"/><path d="M33 88h48v16H33z"/></svg>
+        </div>
+        <div class="catalog-body">
+          <h3>Personalização</h3>
+          <p>Peças com nomes, símbolos, logótipos ou identificação, preparadas a partir de uma ideia, imagem, esboço ou ficheiro fornecido.</p>
+          <div class="catalog-tags"><span>Porta-chaves</span><span>Placas de identificação</span><span>Peças personalizadas</span></div>
+        </div>
+      </article>
+
+      <article class="catalog-card">
+        <div class="catalog-visual" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><path d="M20 92l17-64h65l-17 64z"/><path d="M37 28v64M20 92h65M52 44h35M47 62h35M42 80h35"/><circle cx="37" cy="28" r="5"/><path d="M74 18l16-8M90 10l10 8"/></svg>
+        </div>
+        <div class="catalog-body">
+          <h3>Projetos por encomenda</h3>
+          <p>Do desenho à peça final: modelação CAD, protótipos, caixas, carenagens, adaptadores e componentes técnicos desenvolvidos à medida.</p>
+          <div class="catalog-tags"><span>Modelação CAD</span><span>Prototipagem</span><span>Peças funcionais</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="catalog-intro-note"><strong>Como funciona:</strong> envia um esboço, uma fotografia, as medidas ou um ficheiro 3D. Cada pedido é avaliado individualmente quanto à viabilidade, material, resistência e utilização prevista. As imagens são ilustrativas; a presença de uma categoria no catálogo não significa disponibilidade imediata nem aprovação automática para qualquer aplicação.</div>
+  </div>
+</section>
 <section id="ce"><div class="wrap two-col"><div class="section-head"><div class="eyebrow">Conformidade e segurança</div><h2>Brinquedos sujeitos a marcação CE não incluídos nesta fase.</h2><p>Nesta fase, não fabrico nem comercializo brinquedos destinados a crianças com menos de 14 anos quando estejam abrangidos pela legislação europeia dos brinquedos.</p></div><aside class="notice"><h2>Brinquedos infantis: não disponíveis</h2><p>Os brinquedos abrangidos pela Diretiva 2009/48/CE estão sujeitos a requisitos específicos de segurança, avaliação da conformidade e <strong>marcação CE antes de serem colocados no mercado</strong>.</p><ul><li>Figuras, miniaturas e brinquedos destinados a brincadeira infantil.</li><li>Jogos e artigos recreativos concebidos para crianças, incluindo mini-cestos e alvos de jogo.</li><li>Produtos cuja conceção, apresentação ou utilização previsível os classifique como brinquedos.</li></ul><p><strong>Nota:</strong> a idade indicada numa etiqueta, por si só, não altera a classificação legal. A eventual inclusão futura desta categoria dependerá de avaliação e cumprimento dos requisitos aplicáveis. Outros produtos também podem exigir CE ao abrigo de legislação específica, consoante a sua natureza.</p></aside></div></section>
 <section id="processo"><div class="wrap"><div class="section-head"><div class="eyebrow">Como trabalhamos</div><h2>Um processo claro.</h2><p>Começo por compreender a tua necessidade e apresento uma solução definida e orçamentada antes de iniciar a produção.</p><p style="margin-top:12px"><strong>Como calculo os orçamentos:</strong> não considero apenas o custo do material. Calculo o custo real de produção, incluindo material e desperdício, tempo de máquina, consumo de energia, manutenção e desgaste do equipamento, preparação do trabalho, acabamento e tempo de trabalho necessário. O preço procura refletir os recursos efetivamente envolvidos em cada peça ou serviço.</p></div><div class="steps"><div class="step"><b>01 — Pedido</b><p>Envia-me a tua ideia, desenho, ficheiro ou aplicação pretendida.</p></div><div class="step"><b>02 — Análise</b><p>Analiso a geometria, os materiais, a utilização e a viabilidade.</p></div><div class="step"><b>03 — Orçamento</b><p>Apresento a solução, o preço e o prazo estimado.</p></div><div class="step"><b>04 — Aprovação e acompanhamento</b><p>Depois de aprovares a encomenda, envio-te um link e um código de acesso para acompanhares o estado da encomenda ou das encomendas.</p></div><div class="step"><b>05 — Produção e verificação</b><p>Executo o trabalho e realizo as verificações adequadas ao produto.</p></div></div><div class="catalog-note" style="margin-top:24px"><strong>Segurança e avaliação dos produtos:</strong> consoante a natureza e utilização prevista de cada produto, procedo, dentro dos meios técnicos disponíveis e com as limitações próprias de uma atividade de pequena escala, à identificação e avaliação dos riscos. Quando adequado e viável, realizo verificações visuais e práticas e ensaios laboratoriais ou não laboratoriais. Estas atividades são efetuadas tendo por referência os requisitos da legislação europeia e nacional aplicável a cada produto. A avaliação realizada não equivale, por si só, a uma certificação ou marcação CE; quando a legislação exigir procedimentos específicos de avaliação da conformidade, estes terão de ser cumpridos antes da colocação do produto no mercado.</div></div></section>
 
