@@ -65,3 +65,36 @@ footer .footer-trust{font-size:11px;color:#a8bfd5;max-width:900px;margin-top:15p
 @media(max-width:1100px){.navlinks{display:none}.mobile-nav{display:block}}
 @media(max-width:850px){.home-page-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.navright{gap:8px}.site-trust{padding:6px 7px}.site-trust small{display:none}.site-trust b{font-size:9px}.home-page-grid,.security-grid{grid-template-columns:1fr}.page-hero{padding:37px 0 33px}.page-hero h1{font-size:37px}}
+
+
+/* Solidariedade — página 3D com Propósito */
+.solidarity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.solidarity-card{padding:24px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 6px 20px #0b31500a}
+.solidarity-card h3{margin:0 0 9px;color:var(--navy);font-size:18px}
+.solidarity-card p{margin:0;color:var(--muted);font-size:14px}
+.solidarity-timeline{display:grid;gap:0;margin:24px 0 0 9px;padding-left:24px;border-left:2px solid #cfe2f3}
+.solidarity-milestone{position:relative;padding:0 0 25px}
+.solidarity-milestone:last-child{padding-bottom:0}
+.solidarity-milestone:before{content:"";position:absolute;left:-32px;top:5px;width:13px;height:13px;border:3px solid #fff;border-radius:50%;background:var(--blue2);box-shadow:0 0 0 1px #cfe2f3}
+.solidarity-milestone h3{margin:0 0 6px;color:var(--navy);font-size:17px}
+.solidarity-milestone p{margin:0;color:var(--muted);font-size:14px}
+.solidarity-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.solidarity-step{padding:19px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.solidarity-step b{display:block;color:var(--blue);font-size:12px;letter-spacing:.08em;margin-bottom:8px}
+.solidarity-step h3{font-size:16px;color:var(--navy);margin:0 0 6px}
+.solidarity-step p{font-size:13px;color:var(--muted);margin:0}
+.solidarity-cta{margin:28px 0;padding:27px;border:1px solid #cfe2f3;border-radius:11px;background:linear-gradient(120deg,#f3f8fd,#e8f3fc)}
+.solidarity-cta h2{margin:0 0 8px;color:var(--navy);font-size:22px}
+.solidarity-cta p{margin:0 0 17px;color:#42556c;font-size:14px}
+.solidarity-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.solidarity-actions .btn.secondary{background:#fff;color:var(--blue);border-color:#b8d5ee}
+.solidarity-share{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
+.solidarity-share p{margin:0;color:var(--muted);font-size:13px}
+.solidarity-share a{font-size:13px;font-weight:800;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.solidarity-sources{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.solidarity-sources p{margin:0 0 8px}
+.solidarity-sources ul{margin:0;padding-left:18px}
+.solidarity-sources li{margin:5px 0}
+.solidarity-sources a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+@media(max-width:850px){.solidarity-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.solidarity-grid,.solidarity-steps{grid-template-columns:1fr}.solidarity-card{padding:20px}.solidarity-cta{padding:21px}}
