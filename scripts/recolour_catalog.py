@@ -21,15 +21,11 @@ ROOT = Path(__file__).resolve().parents[1]
 HTML_PATH = ROOT / "index.html"
 ASSET_DIR = ROOT / "assets" / "catalog"
 
-# Lighter catalogue treatment requested by SCM PROJECTS:
-# use the site's vivid blue as the main print colour and its hero highlight
-# for lit surfaces, retaining navy only as natural image shadow/detail.
+# Digital screen approximation of RAL Classic 5015 (Sky blue).
+# The physical RAL standard should always be matched with a physical colour
+# chart; this RGB value is a display reference.
 SOURCE_COMMIT = "6f09515183c600f444df66664227259aa75fbc76"
-NAVY = np.array([85.0, 182.0, 255.0], dtype=np.float32)  # #55b6ff
-HIGHLIGHTS = (
-    np.array([120.0, 197.0, 255.0], dtype=np.float32),  # #78c5ff
-    np.array([155.0, 215.0, 255.0], dtype=np.float32),  # pale sky blue
-)
+RAL_5015 = np.array([0.0, 124.0, 176.0], dtype=np.float32)  # #007CB0
 
 ARTICLE_RE = re.compile(r'(<article class="product">)(.*?)(</article>)', re.DOTALL)
 IMAGE_RE = re.compile(
@@ -47,17 +43,16 @@ def recolour(image: Image.Image, highlight: np.ndarray) -> Image.Image:
         + 0.0722 * rgb[:, :, 2]
     )
 
-    # Dark printed-plastic pixels receive the brand tint. The smooth threshold
-    # protects the light studio background and most metallic highlights.
+    # Recolour dark printed-plastic pixels only. The soft mask protects the
+    # light studio background and most metallic details.
     mask = np.clip((178.0 - luminance) / 42.0, 0.0, 1.0)
 
-    # Map the original dark-to-light surface detail from navy to blue.
-    tone = np.clip((luminance - 12.0) / 105.0, 0.0, 1.0)[:, :, None]
-    colour = NAVY[None, None, :] * (1.0 - tone) + highlight[None, None, :] * tone
-
-    # A gentle lift keeps layer lines and curved surfaces legible after tinting.
-    shade = (0.90 + 0.10 * np.clip(luminance / 130.0, 0.0, 1.0))[:, :, None]
-    colour = np.clip(colour * shade, 0.0, 255.0)
+    # Keep one RAL 5015 hue across every piece. Only a narrow luminance range
+    # is retained so layer lines, curved surfaces and depth remain visible,
+    # without introducing navy/dark-blue colour tones.
+    surface_light = np.clip((luminance - 8.0) / 150.0, 0.0, 1.0)[:, :, None]
+    shade = 0.94 + 0.12 * surface_light
+    colour = np.clip(RAL_5015[None, None, :] * shade, 0.0, 255.0)
 
     output = rgb * (1.0 - mask[:, :, None]) + colour * mask[:, :, None]
     return Image.fromarray(np.uint8(np.clip(output, 0.0, 255.0)), mode="RGB")
@@ -107,7 +102,7 @@ def main() -> None:
 
         source_bytes = base64.b64decode(source_image_match.group(1), validate=True)
         with Image.open(io.BytesIO(source_bytes)) as source:
-            result = recolour(source, HIGHLIGHTS[index % len(HIGHLIGHTS)])
+            result = recolour(source, RAL_5015)
             output_path = ASSET_DIR / f"piece-{index + 1:02d}.webp"
             result.save(output_path, format="WEBP", quality=91, method=6)
 
