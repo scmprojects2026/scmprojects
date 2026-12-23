@@ -11,6 +11,7 @@ from __future__ import annotations
 import base64
 import io
 import re
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -20,11 +21,14 @@ ROOT = Path(__file__).resolve().parents[1]
 HTML_PATH = ROOT / "index.html"
 ASSET_DIR = ROOT / "assets" / "catalog"
 
-# Site palette: --navy #071b33, --blue #0755a4, --blue2 #0876cf.
-NAVY = np.array([7.0, 27.0, 51.0], dtype=np.float32)
+# Lighter catalogue treatment requested by SCM PROJECTS:
+# use the site's vivid blue as the main print colour and its hero highlight
+# for lit surfaces, retaining navy only as natural image shadow/detail.
+SOURCE_COMMIT = "6f09515183c600f444df66664227259aa75fbc76"
+NAVY = np.array([8.0, 118.0, 207.0], dtype=np.float32)  # #0876cf
 HIGHLIGHTS = (
-    np.array([7.0, 85.0, 164.0], dtype=np.float32),
-    np.array([8.0, 118.0, 207.0], dtype=np.float32),
+    np.array([85.0, 182.0, 255.0], dtype=np.float32),   # #55b6ff
+    np.array([55.0, 163.0, 244.0], dtype=np.float32),   # brighter blue variant
 )
 
 ARTICLE_RE = re.compile(r'(<article class="product">)(.*?)(</article>)', re.DOTALL)
@@ -61,6 +65,23 @@ def recolour(image: Image.Image, highlight: np.ndarray) -> Image.Image:
 
 def main() -> None:
     html = HTML_PATH.read_text(encoding="utf-8")
+    # Always derive the recoloured product images from the original photos in
+    # the commit where the updated site branding was first published. This
+    # prevents repeatedly recolouring already-coloured outputs.
+    source_html = subprocess.check_output(
+        ["git", "show", f"{SOURCE_COMMIT}:index.html"],
+        cwd=ROOT,
+        text=True,
+    )
+    source_start = source_html.find('<div class="catalog-grid">')
+    source_end = source_html.find("</section>", source_start)
+    if source_start < 0 or source_end < 0:
+        raise RuntimeError("Não foi possível localizar o catálogo original.")
+    source_section = source_html[source_start:source_end]
+    source_matches = list(ARTICLE_RE.finditer(source_section))
+    if len(source_matches) != 12:
+        raise RuntimeError(f"Esperava 12 cartões originais; encontrei {len(source_matches)}.")
+
     start = html.find('<div class="catalog-grid">')
     if start < 0:
         raise RuntimeError("Não foi encontrada a grelha do catálogo.")
@@ -79,24 +100,20 @@ def main() -> None:
     # Replace from the end so earlier match offsets remain valid.
     for index in range(len(matches) - 1, -1, -1):
         match = matches[index]
-        body = match.group(2)
-        image_match = IMAGE_RE.search(body)
-        if not image_match:
-            # After the first successful pass, the card already points to its
-            # generated asset. Leave it untouched on later site deployments.
-            expected_asset = f'/assets/catalog/piece-{index + 1:02d}.webp'
-            if f'src="{expected_asset}"' in body:
-                continue
-            raise RuntimeError(f"O cartão {index + 1} não contém uma imagem incorporada nem o respetivo recurso gerado.")
+        source_body = source_matches[index].group(2)
+        source_image_match = IMAGE_RE.search(source_body)
+        if not source_image_match:
+            raise RuntimeError(f"A imagem original do cartão {index + 1} não foi encontrada.")
 
-        source_bytes = base64.b64decode(image_match.group(1), validate=True)
+        source_bytes = base64.b64decode(source_image_match.group(1), validate=True)
         with Image.open(io.BytesIO(source_bytes)) as source:
             result = recolour(source, HIGHLIGHTS[index % len(HIGHLIGHTS)])
             output_path = ASSET_DIR / f"piece-{index + 1:02d}.webp"
             result.save(output_path, format="WEBP", quality=91, method=6)
 
         filename = f"/assets/catalog/piece-{index + 1:02d}.webp"
-        new_body, count = SRC_RE.subn(f'src="{filename}"', body, count=1)
+        body = match.group(2)
+        new_body, count = re.subn(r'src="[^"]+"', f'src="{filename}"', body, count=1)
         if count != 1:
             raise RuntimeError(f"Não foi possível atualizar a imagem do cartão {index + 1}.")
 
