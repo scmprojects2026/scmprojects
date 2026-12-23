@@ -99,7 +99,7 @@ def main() -> None:
             # New catalogue products have their own prepared light-blue assets.
             # Do not recolour them as they are not among the 12 original cards.
             body = match.group(2)
-            if re.search(r'src="/assets/catalog/addition-\\d{2}\\.webp"', body):
+            if re.search(r'src="/assets/catalog/addition-[0-9][0-9][.]webp"', body):
                 continue
             raise RuntimeError(f"O cartão adicional {index + 1} não tem um recurso de catálogo reconhecido.")
 
