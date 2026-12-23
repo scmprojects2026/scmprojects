@@ -3,7 +3,6 @@ name: Recolour generic catalogue images
 on:
   push:
     paths:
-      - "index.html"
       - "scripts/recolour_catalog.py"
       - ".github/workflows/recolour-catalog.yml"
   workflow_dispatch:
