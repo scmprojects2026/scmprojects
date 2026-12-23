@@ -87,14 +87,22 @@ def main() -> None:
 
     section = html[start:end]
     matches = list(ARTICLE_RE.finditer(section))
-    if len(matches) != 12:
-        raise RuntimeError(f"Esperava 12 cartões de catálogo; encontrei {len(matches)}.")
+    if len(matches) < len(source_matches):
+        raise RuntimeError(f"Esperava pelo menos {len(source_matches)} cartões de catálogo; encontrei {len(matches)}.")
 
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
     updated = section
     # Replace from the end so earlier match offsets remain valid.
     for index in range(len(matches) - 1, -1, -1):
         match = matches[index]
+        if index >= len(source_matches):
+            # New catalogue products have their own prepared light-blue assets.
+            # Do not recolour them as they are not among the 12 original cards.
+            body = match.group(2)
+            if re.search(r'src="/assets/catalog/addition-\\d{2}\\.webp"', body):
+                continue
+            raise RuntimeError(f"O cartão adicional {index + 1} não tem um recurso de catálogo reconhecido.")
+
         source_body = source_matches[index].group(2)
         source_image_match = IMAGE_RE.search(source_body)
         if not source_image_match:
