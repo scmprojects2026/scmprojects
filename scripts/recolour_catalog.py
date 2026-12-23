@@ -21,11 +21,11 @@ ROOT = Path(__file__).resolve().parents[1]
 HTML_PATH = ROOT / "index.html"
 ASSET_DIR = ROOT / "assets" / "catalog"
 
-# Digital screen approximation of RAL Classic 5015 (Sky blue).
-# The physical RAL standard should always be matched with a physical colour
-# chart; this RGB value is a display reference.
+# Bright light blue from the SCM PROJECTS website accent palette.
+# This is intentionally lighter than RAL 5015, as requested, and is applied
+# without mixing the original black plastic back into the product surfaces.
 SOURCE_COMMIT = "6f09515183c600f444df66664227259aa75fbc76"
-RAL_5015 = np.array([0.0, 124.0, 176.0], dtype=np.float32)  # #007CB0
+LIGHT_BLUE = np.array([85.0, 182.0, 255.0], dtype=np.float32)  # #55B6FF
 
 ARTICLE_RE = re.compile(r'(<article class="product">)(.*?)(</article>)', re.DOTALL)
 IMAGE_RE = re.compile(
@@ -43,16 +43,16 @@ def recolour(image: Image.Image, highlight: np.ndarray) -> Image.Image:
         + 0.0722 * rgb[:, :, 2]
     )
 
-    # Recolour dark printed-plastic pixels only. The soft mask protects the
-    # light studio background and most metallic details.
-    mask = np.clip((178.0 - luminance) / 42.0, 0.0, 1.0)
+    # Fully cover the original black plastic and its dark edge pixels.
+    # Only the light studio background (and bright metallic parts) stay intact.
+    mask = np.clip((220.0 - luminance) / 30.0, 0.0, 1.0)
 
-    # Keep one RAL 5015 hue across every piece. Only a narrow luminance range
-    # is retained so layer lines, curved surfaces and depth remain visible,
-    # without introducing navy/dark-blue colour tones.
+    # Use one clearly light blue across the entire printed surface. Preserve
+    # only a very small positive highlight variation for 3D layer texture;
+    # the material is never darkened and the source black is not blended back.
     surface_light = np.clip((luminance - 8.0) / 150.0, 0.0, 1.0)[:, :, None]
-    shade = 0.94 + 0.12 * surface_light
-    colour = np.clip(RAL_5015[None, None, :] * shade, 0.0, 255.0)
+    shade = 0.98 + 0.04 * surface_light
+    colour = np.clip(LIGHT_BLUE[None, None, :] * shade, 0.0, 255.0)
 
     output = rgb * (1.0 - mask[:, :, None]) + colour * mask[:, :, None]
     return Image.fromarray(np.uint8(np.clip(output, 0.0, 255.0)), mode="RGB")
@@ -102,7 +102,7 @@ def main() -> None:
 
         source_bytes = base64.b64decode(source_image_match.group(1), validate=True)
         with Image.open(io.BytesIO(source_bytes)) as source:
-            result = recolour(source, RAL_5015)
+            result = recolour(source, LIGHT_BLUE)
             output_path = ASSET_DIR / f"piece-{index + 1:02d}.webp"
             result.save(output_path, format="WEBP", quality=91, method=6)
 
