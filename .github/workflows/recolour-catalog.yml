@@ -1,0 +1,44 @@
+name: Recolour generic catalogue images
+
+on:
+  push:
+    paths:
+      - "index.html"
+      - "scripts/recolour_catalog.py"
+      - ".github/workflows/recolour-catalog.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  recolour-catalogue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install image processing dependencies
+        run: python -m pip install --upgrade Pillow numpy
+
+      - name: Recolour catalogue pieces
+        run: python scripts/recolour_catalog.py
+
+      - name: Commit generated catalogue assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html assets/catalog
+          if git diff --cached --quiet; then
+            echo "No catalogue image changes to commit."
+            exit 0
+          fi
+          git commit -m "Apply SCM blue palette to generic catalogue pieces"
+          git push origin main
