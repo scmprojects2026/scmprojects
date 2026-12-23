@@ -25,10 +25,10 @@ ASSET_DIR = ROOT / "assets" / "catalog"
 # use the site's vivid blue as the main print colour and its hero highlight
 # for lit surfaces, retaining navy only as natural image shadow/detail.
 SOURCE_COMMIT = "6f09515183c600f444df66664227259aa75fbc76"
-NAVY = np.array([8.0, 118.0, 207.0], dtype=np.float32)  # #0876cf
+NAVY = np.array([85.0, 182.0, 255.0], dtype=np.float32)  # #55b6ff
 HIGHLIGHTS = (
-    np.array([85.0, 182.0, 255.0], dtype=np.float32),   # #55b6ff
-    np.array([55.0, 163.0, 244.0], dtype=np.float32),   # brighter blue variant
+    np.array([120.0, 197.0, 255.0], dtype=np.float32),  # #78c5ff
+    np.array([155.0, 215.0, 255.0], dtype=np.float32),  # pale sky blue
 )
 
 ARTICLE_RE = re.compile(r'(<article class="product">)(.*?)(</article>)', re.DOTALL)
@@ -56,7 +56,7 @@ def recolour(image: Image.Image, highlight: np.ndarray) -> Image.Image:
     colour = NAVY[None, None, :] * (1.0 - tone) + highlight[None, None, :] * tone
 
     # A gentle lift keeps layer lines and curved surfaces legible after tinting.
-    shade = (0.78 + 0.22 * np.clip(luminance / 130.0, 0.0, 1.0))[:, :, None]
+    shade = (0.90 + 0.10 * np.clip(luminance / 130.0, 0.0, 1.0))[:, :, None]
     colour = np.clip(colour * shade, 0.0, 255.0)
 
     output = rgb * (1.0 - mask[:, :, None]) + colour * mask[:, :, None]
