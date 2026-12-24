@@ -719,3 +719,261 @@ footer .footer-trust{font-size:11px;color:#a8bfd5;max-width:900px;margin-top:15p
  .scmh-copy h2{font-size:12px!important}
  .scmh-copy p{font-size:9.5px!important}
 }
+
+
+/* Timeline SCM PROJECTS — eixo central, cartões alternados e paleta institucional */
+.scm-tl-section{padding:42px 0 56px;background:#f7fafd}
+.scm-tl-intro{max-width:760px;margin:0 auto 18px;text-align:center}
+.scm-tl-intro>p{margin:0;color:#42556c;font-size:15px;line-height:1.55}
+.scm-tl-period{display:flex;align-items:center;justify-content:center;gap:14px;margin:17px auto 0;color:#0755a4;font-size:14px;font-weight:900;letter-spacing:.08em}
+.scm-tl-period i{width:min(35vw,350px);height:3px;border-radius:4px;background:linear-gradient(90deg,#0755a4,#0876cf,#55b6ff)}
+.scm-tl-viewport{width:100%;overflow-x:auto;overflow-y:visible;padding:0 0 12px;scrollbar-color:#75b9ed #e4eef7;scrollbar-width:thin}
+.scm-tl-track{
+ position:relative!important;
+ display:grid!important;
+ grid-template-columns:repeat(6,minmax(0,1fr))!important;
+ gap:0!important;
+ width:100%!important;
+ min-width:1440px!important;
+ height:650px!important;
+ padding:0!important;
+ isolation:isolate!important;
+}
+.scm-tl-axis{
+ position:absolute!important;
+ z-index:1!important;
+ display:block!important;
+ left:0!important;
+ right:0!important;
+ top:319px!important;
+ width:auto!important;
+ height:4px!important;
+ border-radius:5px!important;
+ background:#0755a4!important;
+ box-shadow:0 1px 5px #0755a455!important;
+}
+.scm-tl-item{
+ position:relative!important;
+ display:block!important;
+ min-width:0!important;
+ height:650px!important;
+ margin:0!important;
+ padding:0 7px!important;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ z-index:2!important;
+}
+.scm-tl-card{
+ position:absolute!important;
+ left:7px!important;
+ right:7px!important;
+ height:220px!important;
+ display:grid!important;
+ grid-template-columns:86px minmax(0,1fr)!important;
+ gap:0!important;
+ padding:0!important;
+ overflow:hidden!important;
+ border:1.5px solid #9bc9ec!important;
+ border-radius:15px!important;
+ background:#fff!important;
+ box-shadow:0 8px 22px #0b315012!important;
+}
+.scm-tl-above .scm-tl-card{top:18px!important}
+.scm-tl-below .scm-tl-card{top:400px!important}
+.scm-tl-visual{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ min-width:0!important;
+ min-height:0!important;
+ padding:8px!important;
+ background:linear-gradient(145deg,#e7f3fc,#cfe6f8)!important;
+ border-right:1px solid #c1dced!important;
+}
+.scm-tl-visual svg{display:block!important;width:100%!important;max-width:90px!important;height:100%!important;max-height:126px!important}
+.scm-tl-copy{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ justify-content:center!important;
+ gap:8px!important;
+ min-width:0!important;
+ padding:13px 12px!important;
+ text-align:left!important;
+}
+.scm-tl-date{
+ display:block!important;
+ margin:0!important;
+ color:#0755a4!important;
+ font-size:10px!important;
+ font-weight:900!important;
+ letter-spacing:.075em!important;
+ line-height:1.25!important;
+}
+.scm-tl-copy h2{
+ margin:0!important;
+ color:#071b33!important;
+ font-size:15px!important;
+ font-weight:850!important;
+ line-height:1.24!important;
+}
+.scm-tl-copy p{
+ margin:0!important;
+ color:#42556c!important;
+ font-size:11.5px!important;
+ line-height:1.48!important;
+}
+.scm-tl-stem{
+ position:absolute!important;
+ display:block!important;
+ z-index:2!important;
+ left:50%!important;
+ width:2px!important;
+ height:81px!important;
+ transform:translateX(-50%)!important;
+ background:#0755a4!important;
+}
+.scm-tl-above .scm-tl-stem{top:239px!important}
+.scm-tl-below .scm-tl-stem{top:323px!important}
+.scm-tl-dot{
+ position:absolute!important;
+ display:block!important;
+ z-index:5!important;
+ left:50%!important;
+ top:311px!important;
+ width:20px!important;
+ height:20px!important;
+ border:4px solid #fff!important;
+ border-radius:50%!important;
+ transform:translateX(-50%)!important;
+ background:#0876cf!important;
+ box-shadow:0 0 0 2px #0755a4!important;
+}
+.scm-tl-above .scm-tl-card:after{
+ content:""!important;
+ position:absolute!important;
+ left:calc(50% - 10px)!important;
+ bottom:-12px!important;
+ width:0!important;
+ height:0!important;
+ border-left:10px solid transparent!important;
+ border-right:10px solid transparent!important;
+ border-top:12px solid #9bc9ec!important;
+}
+.scm-tl-below .scm-tl-card:before{
+ content:""!important;
+ position:absolute!important;
+ left:calc(50% - 10px)!important;
+ top:-12px!important;
+ width:0!important;
+ height:0!important;
+ border-left:10px solid transparent!important;
+ border-right:10px solid transparent!important;
+ border-bottom:12px solid #9bc9ec!important;
+}
+.scm-tl-future .scm-tl-card{border-color:#0755a4!important;background:#f8fcff!important}
+.scm-tl-future .scm-tl-date{color:#063b75!important}
+.scm-tl-closing{
+ display:flex;
+ flex-direction:column;
+ gap:5px;
+ margin:14px auto 0;
+ padding:18px 22px;
+ border:1px solid #c9dff1;
+ border-radius:10px;
+ background:#eaf4fc;
+ color:#071b33;
+ text-align:center;
+}
+.scm-tl-closing strong{font-size:16px}
+.scm-tl-closing span{color:#42556c;font-size:13px}
+
+/* Telemóvel: linha vertical central, acontecimentos alternados esquerda/direita */
+@media(max-width:850px){
+ .scm-tl-section{padding:34px 0 44px}
+ .scm-tl-viewport{overflow:visible;padding:0}
+ .scm-tl-track{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  padding:0!important;
+ }
+ .scm-tl-axis{
+  left:50%!important;
+  right:auto!important;
+  top:0!important;
+  bottom:0!important;
+  width:4px!important;
+  height:auto!important;
+  transform:translateX(-50%)!important;
+ }
+ .scm-tl-item{
+  display:block!important;
+  width:100%!important;
+  height:230px!important;
+  min-height:230px!important;
+  padding:10px 0!important;
+ }
+ .scm-tl-card,.scm-tl-above .scm-tl-card,.scm-tl-below .scm-tl-card{
+  top:50%!important;
+  left:auto!important;
+  right:auto!important;
+  width:calc(50% - 33px)!important;
+  height:194px!important;
+  transform:translateY(-50%)!important;
+  grid-template-columns:1fr!important;
+  grid-template-rows:74px minmax(0,1fr)!important;
+  border-radius:11px!important;
+ }
+ .scm-tl-above .scm-tl-card{left:0!important}
+ .scm-tl-below .scm-tl-card{right:0!important}
+ .scm-tl-visual{padding:4px!important;border-right:0!important;border-bottom:1px solid #c1dced!important}
+ .scm-tl-visual svg{max-width:86px!important;max-height:66px!important}
+ .scm-tl-copy{gap:4px!important;padding:7px 8px!important}
+ .scm-tl-date{font-size:9px!important}
+ .scm-tl-copy h2{font-size:12px!important;line-height:1.2!important}
+ .scm-tl-copy p{font-size:10px!important;line-height:1.35!important}
+ .scm-tl-stem{
+  top:50%!important;
+  width:33px!important;
+  height:2px!important;
+  transform:none!important;
+ }
+ .scm-tl-above .scm-tl-stem{left:calc(50% - 33px)!important}
+ .scm-tl-below .scm-tl-stem{left:50%!important}
+ .scm-tl-dot{top:calc(50% - 10px)!important}
+ .scm-tl-above .scm-tl-card:after{
+  left:auto!important;
+  right:-10px!important;
+  bottom:auto!important;
+  top:calc(50% - 9px)!important;
+  border-top:9px solid transparent!important;
+  border-bottom:9px solid transparent!important;
+  border-left:10px solid #9bc9ec!important;
+  border-right:0!important;
+ }
+ .scm-tl-below .scm-tl-card:before{
+  left:-10px!important;
+  top:calc(50% - 9px)!important;
+  border-top:9px solid transparent!important;
+  border-bottom:9px solid transparent!important;
+  border-right:10px solid #9bc9ec!important;
+  border-left:0!important;
+ }
+ .scm-tl-closing{padding:16px}
+}
+@media(max-width:420px){
+ .scm-tl-item{height:238px!important;min-height:238px!important}
+ .scm-tl-card,.scm-tl-above .scm-tl-card,.scm-tl-below .scm-tl-card{width:calc(50% - 27px)!important;height:200px!important}
+ .scm-tl-stem{width:27px!important}
+ .scm-tl-above .scm-tl-stem{left:calc(50% - 27px)!important}
+ .scm-tl-copy{padding:7px 6px!important}
+ .scm-tl-date{font-size:8px!important}
+ .scm-tl-copy h2{font-size:11px!important}
+ .scm-tl-copy p{font-size:9.5px!important}
+}
