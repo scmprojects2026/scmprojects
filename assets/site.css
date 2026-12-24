@@ -1323,3 +1323,16 @@ footer .footer-trust{font-size:11px;color:#a8bfd5;max-width:900px;margin-top:15p
   .orders-live-heading{gap:10px}
   .orders-live-frame{height:1950px}
 }
+
+/* Timeline com oito acontecimentos alternados */
+@media(min-width:851px){
+ .scmtl-track{grid-template-columns:repeat(8,minmax(0,1fr))!important;min-width:2160px!important}
+ .scmtl-card{width:260px!important;grid-template-columns:100px minmax(0,1fr)!important}
+ .scmtl-visual{padding:9px!important}
+ .scmtl-copy{padding:11px 10px!important;gap:6px!important}
+ .scmtl-copy h2{font-size:14px!important}
+ .scmtl-copy p{font-size:10.5px!important;line-height:1.4!important}
+ .scmtl-date{font-size:9px!important}
+}
+@media(min-width:701px){.orders-live-frame{height:1840px}}
+@media(max-width:700px){.orders-live-frame{height:2200px}}
