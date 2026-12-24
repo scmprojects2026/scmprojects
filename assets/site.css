@@ -184,3 +184,57 @@ footer .footer-trust{font-size:11px;color:#a8bfd5;max-width:900px;margin-top:15p
  .history-year-row strong{font-size:9px}
  .history-next{padding:21px}
 }
+
+
+/* Reforço explícito do eixo temporal: horizontal em desktop, vertical em mobile */
+.history-perspective:before{display:none!important}
+.history-perspective{position:relative;isolation:isolate}
+.history-axis{
+  position:absolute;
+  z-index:1;
+  pointer-events:none;
+  left:4px;
+  right:4px;
+  top:50%;
+  height:3px;
+  transform:translateY(-50%);
+  border-radius:99px;
+  background:linear-gradient(90deg,#55b6ff 0%,#0755a4 28%,#0876cf 72%,#55b6ff 100%);
+  box-shadow:0 1px 5px #0755a455;
+}
+.history-node{z-index:2}
+.history-stem{z-index:2;width:2px;background:#0755a4}
+.history-axis-dot{
+  z-index:4;
+  width:10px;
+  height:10px;
+  top:calc(50% - 5px);
+  border:2px solid #fff;
+  background:#0755a4;
+  box-shadow:0 0 0 1px #0755a4,0 1px 4px #0755a455;
+}
+@media(max-width:850px){
+  .history-axis{
+    left:8px;
+    right:auto;
+    top:14px;
+    bottom:14px;
+    width:3px;
+    height:auto;
+    transform:none;
+    background:linear-gradient(180deg,#55b6ff 0%,#0755a4 28%,#0876cf 72%,#55b6ff 100%);
+    box-shadow:1px 0 5px #0755a455;
+  }
+  .history-axis-dot{
+    left:-6px;
+    top:26px;
+    width:10px;
+    height:10px;
+    transform:translateX(-50%);
+  }
+  .history-icon{
+    left:-6px;
+    top:10px!important;
+    transform:translateX(-50%)!important;
+  }
+}
