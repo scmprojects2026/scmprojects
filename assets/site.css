@@ -238,3 +238,39 @@ footer .footer-trust{font-size:11px;color:#a8bfd5;max-width:900px;margin-top:15p
     transform:translateX(-50%)!important;
   }
 }
+
+
+/* Eixo SVG explícito da cronologia — linha real, não um gradiente de fundo */
+.history-axis{display:none!important}
+.history-axis-svg{
+  position:absolute!important;
+  display:block!important;
+  pointer-events:none!important;
+  overflow:visible;
+  z-index:1!important;
+}
+.history-axis-svg line{
+  stroke:#0755a4!important;
+  stroke-width:3!important;
+  stroke-linecap:round;
+  vector-effect:non-scaling-stroke;
+}
+.history-axis-desktop{
+  left:0!important;
+  top:0!important;
+  width:100%!important;
+  height:600px!important;
+}
+.history-axis-mobile{display:none!important}
+.history-node{z-index:2!important}
+@media(max-width:850px){
+  .history-axis-desktop{display:none!important}
+  .history-axis-mobile{
+    display:block!important;
+    left:0!important;
+    top:6px!important;
+    bottom:6px!important;
+    width:52px!important;
+    height:auto!important;
+  }
+}
