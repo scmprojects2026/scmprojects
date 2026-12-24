@@ -1363,3 +1363,13 @@ footer .footer-trust{font-size:11px;color:#a8bfd5;max-width:900px;margin-top:15p
 .contact-side .contact-phone{display:inline-block;margin-top:5px;font-size:20px}
 @media(max-width:860px){.contact-layout{grid-template-columns:1fr}.contact-side{order:2}}
 @media(max-width:620px){.contact-form{padding:21px}.form-grid{grid-template-columns:1fr}.form-field-full{grid-column:auto}}
+
+
+/* SCM timeline: 9 marcos com cartões sem sobreposição */
+@media(min-width:851px){
+ .scmtl-track{
+  grid-template-columns:repeat(9,330px)!important;
+  width:max-content!important;
+  min-width:2970px!important;
+ }
+}
