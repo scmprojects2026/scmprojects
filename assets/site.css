@@ -98,3 +98,32 @@ footer .footer-trust{font-size:11px;color:#a8bfd5;max-width:900px;margin-top:15p
 .solidarity-sources a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
 @media(max-width:850px){.solidarity-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.solidarity-grid,.solidarity-steps{grid-template-columns:1fr}.solidarity-card{padding:20px}.solidarity-cta{padding:21px}}
+
+
+/* História SCM PROJECTS — cronologia em perspectiva */
+.history-intro{max-width:820px;margin:0 auto 34px;text-align:center}
+.history-intro p{margin:0;color:#42556c;font-size:15px}
+.history-year{display:flex;align-items:baseline;gap:14px;margin:38px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.history-year strong{font-size:clamp(34px,5vw,54px);line-height:1;font-weight:900;letter-spacing:-.06em;color:var(--blue)}
+.history-year span{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.history-timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;align-items:start;perspective:1200px}
+.history-event{position:relative;padding:22px 23px 24px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;background:#fff;box-shadow:0 10px 24px #0b31500a;transform:translateY(0);transition:transform .18s ease,box-shadow .18s ease}
+.history-event:nth-child(even){transform:translateY(24px)}
+.history-event:hover{transform:translateY(-3px);box-shadow:0 15px 28px #0b315018}
+.history-date{display:inline-block;margin-bottom:10px;color:var(--blue);font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.history-event h3{margin:0 0 7px;color:var(--navy);font-size:18px;line-height:1.25}
+.history-event p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.history-event.is-future{border-left-color:#0876cf;background:linear-gradient(135deg,#f3f8fd,#fff)}
+.history-note{margin-top:42px;padding:20px 22px;border:1px solid #cfe2f3;border-radius:10px;background:#f4f9fe;color:#42556c;font-size:13px;line-height:1.7}
+.history-note strong{color:var(--navy)}
+.history-next{margin-top:28px;padding:26px 28px;border-radius:11px;background:linear-gradient(120deg,#071b33,#0b4d8c);color:#fff}
+.history-next h2{margin:0 0 8px;color:#fff;font-size:22px}
+.history-next p{margin:0;color:#d4e4f4;font-size:14px}
+@media(max-width:620px){
+ .history-year{gap:10px;margin-top:30px}
+ .history-timeline{grid-template-columns:1fr;gap:14px}
+ .history-event:nth-child(even){transform:none}
+ .history-event:hover{transform:none}
+ .history-note{margin-top:26px}
+ .history-next{padding:21px}
+}
