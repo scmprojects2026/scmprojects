@@ -1245,3 +1245,81 @@ footer .footer-trust{font-size:11px;color:#a8bfd5;max-width:900px;margin-top:15p
  .scmtl-copy h2{font-size:11px!important}
  .scmtl-copy p{font-size:9.5px!important}
 }
+
+
+/* Histórico incorporado: orçamentos e encomendas em curso */
+.orders-live-section{
+  padding:58px 0 62px;
+  background:#f7fafd;
+  border-top:1px solid #d5e2ef;
+  border-bottom:1px solid #d5e2ef;
+}
+.orders-live-panel{
+  overflow:hidden;
+  border:1px solid #c9dff1;
+  border-radius:14px;
+  background:#01112a;
+  box-shadow:0 12px 30px #071b3318;
+}
+.orders-live-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:14px;
+  padding:16px 20px;
+  background:linear-gradient(110deg,#071b33,#0755a4);
+  color:#fff;
+  border-bottom:1px solid #1e5b97;
+}
+.orders-live-heading strong{
+  display:block;
+  color:#fff;
+  font-size:15px;
+  font-weight:850;
+}
+.orders-live-heading span{
+  display:block;
+  color:#d4e4f4;
+  font-size:12px;
+}
+.orders-live-open{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:9px 13px;
+  border:1px solid #9acdf3;
+  border-radius:7px;
+  color:#fff;
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap;
+  transition:background .18s ease,border-color .18s ease;
+}
+.orders-live-open:hover{
+  background:#0876cf;
+  border-color:#87d1ff;
+}
+.orders-live-frame{
+  display:block;
+  width:100%;
+  height:1580px;
+  border:0;
+  background:#01112a;
+}
+.orders-live-note{
+  margin:13px 0 0;
+  color:#607187;
+  font-size:12px;
+  line-height:1.55;
+}
+@media(max-width:700px){
+  .orders-live-section{padding:38px 0 44px}
+  .orders-live-heading{align-items:flex-start;padding:14px}
+  .orders-live-open{font-size:11px;padding:8px 10px}
+  .orders-live-frame{height:1850px}
+}
+@media(max-width:420px){
+  .orders-live-heading{gap:10px}
+  .orders-live-frame{height:1950px}
+}
