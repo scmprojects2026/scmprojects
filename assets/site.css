@@ -1336,3 +1336,30 @@ footer .footer-trust{font-size:11px;color:#a8bfd5;max-width:900px;margin-top:15p
 }
 @media(min-width:701px){.orders-live-frame{height:1840px}}
 @media(max-width:700px){.orders-live-frame{height:2200px}}
+
+
+/* Formulário de contacto SCM PROJECTS */
+.contact-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.75fr);gap:22px;align-items:start;margin-top:28px}
+.contact-form,.contact-side{border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 10px 24px #0b31500a}
+.contact-form{padding:28px}
+.contact-form h2,.contact-side h2{margin:0 0 8px;color:var(--navy);font-size:clamp(22px,2.4vw,28px);line-height:1.2}
+.form-intro{margin:0 0 22px;color:var(--muted);font-size:14px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.form-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.form-field-full{grid-column:1/-1}
+.form-field label{font-size:13px;font-weight:750;color:var(--navy)}
+.form-field input,.form-field select,.form-field textarea{width:100%;min-height:46px;padding:11px 13px;border:1px solid #c8d6e5;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:15px;line-height:1.45}
+.form-field textarea{min-height:155px;resize:vertical}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:3px solid #0876cf30;border-color:var(--blue)}
+.form-privacy{margin:18px 0;color:var(--muted);font-size:12px;line-height:1.6}
+.form-privacy a,.contact-side a{text-decoration:underline;color:var(--blue);font-weight:700}
+.contact-form .btn{border:0;cursor:pointer;font:inherit;font-weight:750}
+.form-honeypot{display:none!important}
+.contact-side{padding:25px;background:#f7fafd}
+.contact-side .eyebrow{color:var(--blue);margin-bottom:9px}
+.contact-side p,.contact-side li{font-size:14px;color:#42556c}
+.contact-side ul{padding-left:19px;margin:9px 0 18px}
+.contact-side li{margin:6px 0}
+.contact-side .contact-phone{display:inline-block;margin-top:5px;font-size:20px}
+@media(max-width:860px){.contact-layout{grid-template-columns:1fr}.contact-side{order:2}}
+@media(max-width:620px){.contact-form{padding:21px}.form-grid{grid-template-columns:1fr}.form-field-full{grid-column:auto}}
