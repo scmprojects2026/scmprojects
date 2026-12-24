@@ -1368,8 +1368,8 @@ footer .footer-trust{font-size:11px;color:#a8bfd5;max-width:900px;margin-top:15p
 /* SCM timeline: 9 marcos com cartões sem sobreposição */
 @media(min-width:851px){
  .scmtl-track{
-  grid-template-columns:repeat(9,330px)!important;
+  grid-template-columns:repeat(8,330px)!important;
   width:max-content!important;
-  min-width:2970px!important;
+  min-width:2640px!important;
  }
 }
