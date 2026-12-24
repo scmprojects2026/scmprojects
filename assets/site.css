@@ -579,3 +579,143 @@ footer .footer-trust{font-size:11px;color:#a8bfd5;max-width:900px;margin-top:15p
  .tp-card h3{font-size:12px}
  .tp-card p{font-size:10px}
 }
+
+
+/* SCM PROJECTS — foto timeline, linha central e cartões alternados */
+.scmh-section{padding:42px 0 54px;background:#f7fafd}
+.scmh-heading{max-width:760px;margin:0 auto 20px;text-align:center}
+.scmh-heading>p{margin:0;color:#42556c;font-size:15px;line-height:1.6}
+.scmh-years{display:flex;align-items:center;justify-content:center;gap:14px;margin:17px auto 0;color:#0755a4;font-weight:900;font-size:14px;letter-spacing:.08em}
+.scmh-years i{width:min(35vw,360px);height:3px;border-radius:4px;background:linear-gradient(90deg,#0755a4 0%,#0876cf 60%,#55b6ff 100%)}
+.scmh-scroll{width:100%;overflow-x:auto;overflow-y:visible;padding:0 0 12px;scrollbar-color:#75b9ed #e4eef7;scrollbar-width:thin}
+.scmh-track{
+ position:relative!important;
+ display:grid!important;
+ grid-template-columns:repeat(6,minmax(0,1fr))!important;
+ gap:0!important;
+ width:100%!important;
+ min-width:1180px!important;
+ height:640px!important;
+ padding:0!important;
+ isolation:isolate!important;
+}
+.scmh-axis{
+ position:absolute!important;
+ display:block!important;
+ z-index:1!important;
+ left:0!important;
+ right:0!important;
+ top:319px!important;
+ height:4px!important;
+ width:auto!important;
+ background:#0755a4!important;
+ border-radius:5px!important;
+ box-shadow:0 1px 5px #0755a455!important;
+}
+.scmh-event{position:relative!important;display:block!important;min-width:0!important;height:640px!important;margin:0!important;padding:0 8px!important;border:0!important;background:transparent!important;box-shadow:none!important;z-index:2!important}
+.scmh-card{
+ position:absolute!important;
+ left:7px!important;
+ right:7px!important;
+ height:248px!important;
+ padding:9px!important;
+ display:flex!important;
+ flex-direction:column!important;
+ gap:8px!important;
+ border:1px solid #c9dff1!important;
+ border-radius:10px!important;
+ background:#fff!important;
+ box-shadow:0 7px 18px #0b315012!important;
+ overflow:hidden!important;
+}
+.scmh-above .scmh-card{top:12px!important}
+.scmh-below .scmh-card{top:380px!important}
+.scmh-media{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:100%!important;
+ height:104px!important;
+ min-height:104px!important;
+ overflow:hidden!important;
+ border-radius:7px!important;
+ background:#eaf3fb!important;
+}
+.scmh-media img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important}
+.scmh-logo-media{background:#071b33!important;padding:8px!important}
+.scmh-logo-media img{object-fit:contain!important}
+.scmh-illustration svg{width:100%!important;height:100%!important;max-width:140px!important;max-height:90px!important}
+.scmh-copy{display:flex!important;flex-direction:column!important;gap:5px!important;align-items:flex-start!important;text-align:left!important}
+.scmh-date{display:block!important;margin:0!important;color:#0755a4!important;font-size:10px!important;font-weight:900!important;letter-spacing:.08em!important;line-height:1.25!important}
+.scmh-copy h2{margin:0!important;color:#071b33!important;font-size:15px!important;font-weight:800!important;line-height:1.22!important}
+.scmh-copy p{margin:0!important;color:#52677d!important;font-size:11px!important;line-height:1.42!important}
+.scmh-connector{
+ position:absolute!important;
+ display:block!important;
+ left:50%!important;
+ width:2px!important;
+ height:58px!important;
+ transform:translateX(-50%)!important;
+ background:#0755a4!important;
+ z-index:2!important;
+}
+.scmh-above .scmh-connector{top:260px!important}
+.scmh-below .scmh-connector{top:323px!important}
+.scmh-marker{
+ position:absolute!important;
+ display:block!important;
+ left:50%!important;
+ top:311px!important;
+ width:0!important;
+ height:0!important;
+ border-left:9px solid transparent!important;
+ border-right:9px solid transparent!important;
+ border-top:13px solid #0755a4!important;
+ transform:translateX(-50%)!important;
+ z-index:4!important;
+}
+.scmh-above .scmh-marker{
+ border-top:0!important;
+ border-left:9px solid transparent!important;
+ border-right:9px solid transparent!important;
+ border-bottom:13px solid #0755a4!important;
+}
+.scmh-footer{display:flex;flex-direction:column;gap:5px;margin:16px auto 0;padding:19px 22px;border-radius:9px;background:linear-gradient(110deg,#06182d,#0755a4);color:#fff;text-align:center}
+.scmh-footer strong{font-size:17px}
+.scmh-footer span{font-size:13px;color:#d4e4f4}
+
+/* Mobile: eixo vertical central e cartões alternados à esquerda/direita */
+@media(max-width:850px){
+ .scmh-section{padding:32px 0 42px}
+ .scmh-scroll{overflow:visible;padding:0}
+ .scmh-track{display:flex!important;flex-direction:column!important;gap:0!important;min-width:0!important;width:100%!important;height:auto!important;padding:0!important}
+ .scmh-axis{left:50%!important;right:auto!important;top:0!important;bottom:0!important;width:4px!important;height:auto!important;transform:translateX(-50%)!important}
+ .scmh-event{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;width:100%!important;height:auto!important;min-height:214px!important;padding:12px 0!important}
+ .scmh-card,.scmh-above .scmh-card,.scmh-below .scmh-card{
+  position:relative!important;top:auto!important;left:auto!important;right:auto!important;
+  width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:8px!important;gap:7px!important;
+ }
+ .scmh-above .scmh-card{grid-column:1!important;grid-row:1!important;margin-right:28px!important}
+ .scmh-below .scmh-card{grid-column:2!important;grid-row:1!important;margin-left:28px!important}
+ .scmh-media{height:82px!important;min-height:82px!important}
+ .scmh-copy h2{font-size:13px!important}
+ .scmh-copy p{font-size:10px!important}
+ .scmh-date{font-size:9px!important}
+ .scmh-connector{top:50%!important;left:auto!important;width:28px!important;height:2px!important;transform:none!important}
+ .scmh-above .scmh-connector{left:calc(50% - 28px)!important}
+ .scmh-below .scmh-connector{left:50%!important}
+ .scmh-marker{top:calc(50% - 6px)!important;left:50%!important;border-top:0!important;border-bottom:0!important;border-left:0!important;border-right:0!important;width:12px!important;height:12px!important;background:#0755a4!important;clip-path:polygon(0 0,100% 50%,0 100%)!important;transform:translate(-50%,-50%) rotate(180deg)!important}
+ .scmh-below .scmh-marker{transform:translate(-50%,-50%)!important}
+ .scmh-footer{margin-top:14px;padding:17px}
+}
+@media(max-width:430px){
+ .scmh-event{min-height:218px!important}
+ .scmh-above .scmh-card{margin-right:22px!important}
+ .scmh-below .scmh-card{margin-left:22px!important}
+ .scmh-connector{width:22px!important}
+ .scmh-above .scmh-connector{left:calc(50% - 22px)!important}
+ .scmh-media{height:72px!important;min-height:72px!important}
+ .scmh-card{padding:7px!important}
+ .scmh-copy h2{font-size:12px!important}
+ .scmh-copy p{font-size:9.5px!important}
+}
