@@ -520,3 +520,62 @@ footer .footer-trust{font-size:11px;color:#a8bfd5;max-width:900px;margin-top:15p
   .history-copy h3{font-size:13px!important}
   .history-copy p{font-size:10.5px!important}
 }
+
+
+/* Linha temporal com balões alternados — desenho de eixo central */
+.tp-section{padding:48px 0 60px;background:#f7fafd}
+.tp-intro{max-width:760px;margin:0 auto 26px;text-align:center}
+.tp-intro .eyebrow{color:#0876cf;font-weight:850;letter-spacing:.13em}
+.tp-intro h2{margin:8px 0 10px;color:#071b33;font-size:clamp(24px,3vw,34px);letter-spacing:-.035em}
+.tp-intro p{margin:0;color:#42556c;font-size:15px;line-height:1.65}
+.tp-years{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 12px;color:#0755a4;font-weight:900;font-size:14px;letter-spacing:.1em}
+.tp-years i{display:block;width:min(34vw,390px);height:2px;background:linear-gradient(90deg,#55b6ff,#0755a4)}
+.tp-scroll{width:100%;overflow-x:auto;overflow-y:visible;padding:0 0 10px;scrollbar-color:#75b9ed #e4eef7;scrollbar-width:thin}
+.tp-track{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:100%;min-width:1260px;height:620px;isolation:isolate}
+.tp-axis{position:absolute;z-index:0;left:0;right:0;top:50%;height:4px;transform:translateY(-50%);border-radius:8px;background:#0755a4;box-shadow:0 1px 5px #0755a455}
+.tp-node{position:relative;z-index:1;min-width:0;height:620px}
+.tp-dot{position:absolute;z-index:4;left:50%;top:calc(50% - 7px);width:14px;height:14px;transform:translateX(-50%);border:3px solid #fff;border-radius:50%;background:#0876cf;box-shadow:0 0 0 2px #0755a4}
+.tp-stem{position:absolute;z-index:2;left:50%;width:3px;transform:translateX(-50%);background:#0755a4}
+.tp-card{position:absolute;left:5px;right:5px;min-height:164px;padding:13px 11px 14px;border:1.5px solid #9bc9ec;border-radius:11px;background:#fff;box-shadow:0 8px 20px #0b315012;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.tp-node--top .tp-card{top:16px}
+.tp-node--top .tp-stem{top:180px;height:130px}
+.tp-node--bottom .tp-stem{top:50%;height:130px}
+.tp-node--bottom .tp-card{top:calc(50% + 130px)}
+.tp-card-number{font-size:9px;font-weight:900;letter-spacing:.13em;color:#0876cf}
+.tp-date{font-size:10px;font-weight:900;letter-spacing:.08em;color:#0755a4;line-height:1.35}
+.tp-card h3{margin:0;color:#071b33;font-size:14px;line-height:1.25}
+.tp-card p{margin:0;color:#52677d;font-size:11px;line-height:1.45}
+.tp-node--bottom .tp-card{background:#fafdff}
+.tp-next{margin-top:22px;padding:24px 28px;border-radius:11px;background:linear-gradient(115deg,#06182d,#0755a4);color:#fff}
+.tp-next h2{margin:0 0 7px;color:#fff;font-size:22px}
+.tp-next p{margin:0;color:#d4e4f4;font-size:14px;line-height:1.6}
+
+/* Mobile: eixo vertical central com balões alternados à esquerda e à direita */
+@media(max-width:850px){
+ .tp-section{padding:36px 0 46px}
+ .tp-scroll{overflow:visible;padding:0}
+ .tp-track{display:flex;flex-direction:column;gap:0;min-width:0;width:100%;height:auto;padding:0}
+ .tp-axis{left:50%;right:auto;top:0;bottom:0;width:4px;height:auto;transform:translateX(-50%)}
+ .tp-node{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;height:auto;min-height:152px;padding:10px 0}
+ .tp-dot{left:50%;top:50%;transform:translate(-50%,-50%)}
+ .tp-stem{top:50%;width:42px;height:3px;transform:none}
+ .tp-node--top .tp-stem{left:calc(50% - 42px);right:auto}
+ .tp-node--bottom .tp-stem{left:50%;right:auto}
+ .tp-card,.tp-node--top .tp-card,.tp-node--bottom .tp-card{position:relative;top:auto;left:auto;right:auto;min-height:0;width:auto;padding:12px 10px;gap:5px;align-self:center}
+ .tp-node--top .tp-card{grid-column:1;grid-row:1;margin:0 42px 0 0;align-items:flex-end;text-align:right}
+ .tp-node--bottom .tp-card{grid-column:2;grid-row:1;margin:0 0 0 42px;align-items:flex-start;text-align:left}
+ .tp-card-number{font-size:8px}
+ .tp-date{font-size:9px}
+ .tp-card h3{font-size:13px}
+ .tp-card p{font-size:10.5px}
+ .tp-next{padding:21px}
+}
+@media(max-width:430px){
+ .tp-node{min-height:164px}
+ .tp-node--top .tp-card{margin-right:34px;padding:11px 8px}
+ .tp-node--bottom .tp-card{margin-left:34px;padding:11px 8px}
+ .tp-stem{width:34px}
+ .tp-node--top .tp-stem{left:calc(50% - 34px)}
+ .tp-card h3{font-size:12px}
+ .tp-card p{font-size:10px}
+}
