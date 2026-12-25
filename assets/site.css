@@ -988,10 +988,10 @@ footer .footer-trust{font-size:11px;color:#a8bfd5;max-width:900px;margin-top:15p
 .scmtl-track{
  position:relative!important;
  display:grid!important;
- grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ grid-template-columns:repeat(8,minmax(0,1fr))!important;
  gap:0!important;
  width:100%!important;
- min-width:1400px!important;
+ min-width:1600px!important;
  height:640px!important;
  padding:0!important;
  isolation:isolate!important;
@@ -1436,3 +1436,7 @@ footer .footer-trust{font-size:11px;color:#a8bfd5;max-width:900px;margin-top:15p
   height:auto!important;
  }
 }
+
+/* Fotografia da primeira produção em série: enquadramento integral no painel do cartão */
+.scmtl-visual.scmtl-photo{padding:8px!important;background:#071b33!important;overflow:hidden!important}
+.scmtl-visual.scmtl-photo img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important}
