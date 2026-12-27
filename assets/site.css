@@ -1478,3 +1478,11 @@ textarea:focus-visible{
     transition-duration:0.01ms!important;
   }
 }
+
+
+/* Preferências e confirmações no formulário de contacto */
+.form-consents{display:grid;gap:12px;margin:18px 0 20px;padding:15px 16px;border:1px solid #d5e2ef;border-radius:10px;background:#f7fafd}
+.form-consent{display:flex;align-items:flex-start;gap:10px;color:#243b53;font-size:13px;line-height:1.55;cursor:pointer;font-weight:500}
+.form-consent input{flex:0 0 auto;width:18px;height:18px;min-height:18px;margin:2px 0 0;accent-color:var(--blue)}
+.form-consent a{color:var(--blue);font-weight:750;text-decoration:underline}
+.form-consent-note{margin:0 0 0 28px;color:var(--muted);font-size:12px;line-height:1.5}
