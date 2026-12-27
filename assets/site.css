@@ -1440,3 +1440,41 @@ footer .footer-trust{font-size:11px;color:#a8bfd5;max-width:900px;margin-top:15p
 /* Fotografia da primeira produção em série: enquadramento integral no painel do cartão */
 .scmtl-visual.scmtl-photo{padding:8px!important;background:#071b33!important;overflow:hidden!important}
 .scmtl-visual.scmtl-photo img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important}
+
+
+/* Acessibilidade transversal: salto para o conteúdo, foco visível e movimento reduzido */
+.skip-link{
+  position:absolute;
+  left:14px;
+  top:-90px;
+  z-index:1000;
+  display:inline-block;
+  padding:11px 15px;
+  border:2px solid #0876cf;
+  border-radius:7px;
+  background:#fff;
+  color:#071b33;
+  font-size:14px;
+  font-weight:800;
+  box-shadow:0 6px 20px #071b3330;
+}
+.skip-link:focus{top:12px}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible{
+  outline:3px solid #0876cf;
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  *,
+  *::before,
+  *::after{
+    scroll-behavior:auto!important;
+    animation-duration:0.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:0.01ms!important;
+  }
+}
